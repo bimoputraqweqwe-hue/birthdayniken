@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Niken 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Baloo 2',cursive}
+
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ffb6d9,#ffc9e8,#ffe4f2);
+  overflow-x:hidden;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.card{
+  background:white;
+  max-width:700px;
+  width:100%;
+  padding:30px 25px;
+  border-radius:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  text-align:center;
+  animation:fade 1.5s ease;
+  position:relative;
+}
+
+h1{
+  color:#ff4d9a;
+  font-size:2.1rem;
+}
+
+button{
+  margin-top:20px;
+  padding:14px 32px;
+  border:none;
+  border-radius:40px;
+  background:#ff6fb3;
+  color:white;
+  font-size:1.05rem;
+  cursor:pointer;
+  box-shadow:0 6px 18px rgba(255,105,180,.5);
+}
+
+button:hover{transform:scale(1.05)}
+
+.hidden{display:none}
+
+.chibi{
+  font-size:2.2rem;
+  animation:bounce 2.5s infinite;
+}
+
+.message{
+  text-align:left;
+  font-size:.95rem;
+  line-height:1.65;
+  color:#444;
+  white-space:pre-line;
+}
+
+.gallery{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+  gap:12px;
+}
+
+.gallery img{
+  width:100%;
+  height:110px;
+  border-radius:18px;
+  object-fit:cover;
+  background:#ffe6f0;
+  border:3px dashed #ff9acb;
+}
+
+input{margin-top:15px}
+
+.balloon{
+  position:fixed;
+  bottom:-150px;
+  width:40px;
+  height:55px;
+  border-radius:50%;
+  animation:rise 8s linear infinite;
+  opacity:.85;
+  z-index:-1;
+}
+.balloon::after{
+  content:'';
+  position:absolute;
+  bottom:-15px;
+  left:50%;
+  width:2px;
+  height:15px;
+  background:#aaa;
+  transform:translateX(-50%);
+}
+
+@keyframes rise{
+  to{transform:translateY(-120vh)}
+}
+@keyframes fade{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+@media(max-width:480px){
+  h1{font-size:1.7rem}
+  .message{font-size:.9rem}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BALON LUCU -->
+<script>
+for(let i=0;i<18;i++){
+  const b=document.createElement('div');
+  b.className='balloon';
+  b.style.left=Math.random()*100+'vw';
+  b.style.background=`hsl(${Math.random()*360},85%,75%)`;
+  b.style.animationDuration=5+Math.random()*6+'s';
+  document.body.appendChild(b);
+}
+</script>
+
+<div class="container">
+<div class="card">
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <div class="chibi">🎀🐰🎂🌸✨</div>
+  <h1>SELAMAT ULANG TAHUN<br>NIKEN AULIA</h1>
+  <button onclick="nextPage()">click aku iken🤍</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+  <div class="chibi">🧸🎈💗🍰</div>
+
+  <div class="message">
+Happy Birthday, my love 🤍
+Hari ini hari yang spesial banget, bukan cuma karena it’s your birthday, tapi karena today reminds me how lucky I am to have you in my life. Jujur, having you beside me makes everything feel lighter, warmer, and happier.
+
+Aku suka banget cara kamu senyum, cara kamu ketawa, dan cara kamu jadi diri sendiri tanpa berusaha jadi orang lain. You have this special way of making people feel comfortable, termasuk aku. Setiap hari sama kamu selalu ada hal kecil yang bikin aku bersyukur.
+
+Di ulang tahun kamu ini, aku harap kamu tahu how loved and appreciated you are. Semoga tahun ini penuh dengan happiness, good energy, new achievements, dan banyak moments yang bikin kamu senyum tanpa sadar. Jangan ragu sama diri kamu sendiri ya, because you’re doing great, and I’m really proud of you.
+
+Thank you for being my favorite person, my safe place, and someone who makes my days better just by existing. I’m grateful for every memory we’ve made, and I can’t wait to make many more with you.
+
+Happy Birthday, my cute girl.
+Semoga semua doa baik kamu pelan-pelan terwujud. Aku selalu di sini, cheering for you, today and always 💕🎂
+  </div>
+
+  <h3 style="color:#ff4d9a">Galeri Kenangan 📸</h3>
+  <div class="gallery" id="gallery">
+    <img src="https://via.placeholder.com/150">
+    <img src="https://via.placeholder.com/150">
+    <img src="https://via.placeholder.com/150">
+  </div>
+
+  <input type="file" accept="image/*" multiple onchange="loadImages(event)">
+</div>
+
+</div>
+</div>
+
+<script>
+function nextPage(){
+  page1.classList.add('hidden');
+  page2.classList.remove('hidden');
+}
+
+function loadImages(e){
+  gallery.innerHTML='';
+  [...e.target.files].forEach(f=>{
+    const img=document.createElement('img');
+    img.src=URL.createObjectURL(f);
+    gallery.appendChild(img);
+  });
+}
+</script>
+
+</body>
+</html>
